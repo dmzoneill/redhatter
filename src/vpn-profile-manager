@@ -3,20 +3,19 @@
 VPN Profile Manager - Manage Red Hat VPN NetworkManager profiles
 
 Commands:
-  list              List all configured VPN profiles
-  generate [id]     Generate .nmconnection files for profiles
-  install [id]      Install profile(s) to NetworkManager
-  install-all       Install all profiles
-  connect <id>      Connect to a specific VPN profile
-  disconnect        Disconnect active VPN
-  status            Show VPN connection status
-  clean             Remove all Red Hat VPN profiles from NetworkManager
-  clean-duplicates  Remove duplicate profiles (keeps first of each ID)
+    list              List all configured VPN profiles
+    generate [id]     Generate .nmconnection files for profiles
+    install [id]      Install profile(s) to NetworkManager
+    install-all       Install all profiles
+    connect <id>      Connect to a specific VPN profile
+    disconnect        Disconnect active VPN
+    status            Show VPN connection status
+    clean             Remove all Red Hat VPN profiles from NetworkManager
+    clean-duplicates  Remove duplicate profiles (keeps first of each ID)
 """
 
 import argparse
 import os
-import re
 import subprocess
 import sys
 import uuid
@@ -25,6 +24,8 @@ from pathlib import Path
 import gnupg
 import yaml
 from jinja2 import Environment, FileSystemLoader
+
+from vpn_hosts import connection_line_is_redhat_vpn, nmconnection_is_redhat_vpn
 
 # Configuration
 PROJECT_DIR = Path(__file__).parent
@@ -257,7 +258,7 @@ def disconnect_vpn(args):
 
     vpn_connections = []
     for line in result.stdout.splitlines():
-        if 'vpn' in line.lower() and 'redhat.com' in line.lower():
+        if connection_line_is_redhat_vpn(line):
             parts = line.split()
             if len(parts) >= 2:
                 conn_name = ' '.join(parts[:-3])  # Name is everything except last 3 fields
@@ -309,7 +310,7 @@ def clean_profiles(args):
                 check=True
             ).stdout
 
-            if 'redhat.com' in content:
+            if nmconnection_is_redhat_vpn(content):
                 rh_profiles.append(conn_file)
         except subprocess.CalledProcessError:
             continue
