@@ -26,19 +26,19 @@
         },
         "annotated-types": {
             "hashes": [
-                "sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7",
-                "sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+                "sha256:11f17b0eb9a5cfd57c449c85cc6e642cd0f741ed77b0f9edd66b90d1b693aeb4",
+                "sha256:aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0"
             ],
-            "markers": "python_version >= '3.10'",
-            "version": "==0.8.0"
+            "markers": "python_version >= '3.11'",
+            "version": "==0.9.0"
         },
         "anyio": {
             "hashes": [
-                "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb",
-                "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+                "sha256:211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765",
+                "sha256:2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
             ],
-            "markers": "python_version >= '3.10'",
-            "version": "==4.16.0"
+            "markers": "python_version >= '3.11'",
+            "version": "==4.17.0"
         },
         "attrs": {
             "hashes": [
@@ -244,12 +244,12 @@
         },
         "fastapi": {
             "hashes": [
-                "sha256:8e53f25ff06f116f30b2478938bce798b8456b2c0ae0d3ef91939ae423226fcb",
-                "sha256:cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02"
+                "sha256:2c3bdf812f96a5c4da374312e888acf53616422f1bd37245ad012d8fd8fb1538",
+                "sha256:36fc8b54417050d6f22dda732c604764e0a433130430019cca8b9ade5ebca995"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.11'",
-            "version": "==0.168.3"
+            "version": "==0.169.1"
         },
         "h11": {
             "hashes": [
@@ -1600,12 +1600,12 @@
         },
         "types-pyyaml": {
             "hashes": [
-                "sha256:3b04312cb013424b07765f8ab386cd26b5e2b7f22026afe2ea74e3992726067e",
-                "sha256:d64bf06d1c034cfbf3c9abebefdb3df3432511e21703a2225322b1d7f973feee"
+                "sha256:2d7464f60c2ebd63502e8498f3d5dd04c5eb36b22bf2610855ca9a73ed5809c3",
+                "sha256:bc72ae110960900c6538e9c1e734d8a79f322479984ed85a1dbd4e0198da20b1"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==6.0.12.20261220"
+            "version": "==6.0.12.20261226"
         },
         "typing-extensions": {
             "hashes": [
